@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If OmniPitch supports your work, cite this software and the exact release used."
+title: "OmniPitch: Evidence-First Soccer Decision Intelligence"
+type: software
+authors:
+  - family-names: Khan
+    given-names: Muhammad Rafae
+repository-code: "https://github.com/mkhan48-debug/omnipitch"
+url: "https://mkhan48-debug.github.io/omnipitch/"
+version: 0.4.0
+date-released: 2026-12-04
+license: Apache-2.0
+keywords:
+  - soccer analytics
+  - sports analytics
+  - decision intelligence
+  - tracking data

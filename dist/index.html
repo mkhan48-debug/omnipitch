@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07101b">
+  <meta name="description" content="OmniPitch — evidence-led soccer decision intelligence for analysts and coaches.">
+  <title>OmniPitch — Soccer Decision Intelligence</title>
+  <link rel="icon" href="assets/omnipitch-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to workspace</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand" aria-label="OmniPitch home">
+        <div class="brand-mark" aria-hidden="true"><span></span></div>
+        <div>
+          <strong>OMNI<span>PITCH</span></strong>
+          <small>DECISION INTELLIGENCE</small>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item" data-view="command" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z"/></svg>
+          <span>Command center</span>
+        </button>
+        <button class="nav-item" data-view="matches" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 5v14m8-14v14M4 12h16"/></svg>
+          <span>Matches</span>
+          <span class="nav-count">1</span>
+        </button>
+        <button class="nav-item" data-view="teams" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V8l8-4 8 4v11M8 19v-5h8v5M3 19h18"/></svg>
+          <span>Club library</span>
+          <span class="nav-count">26</span>
+        </button>
+        <button class="nav-item active" data-view="studio" type="button" aria-current="page">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM8 12h8M12 8v8"/><circle cx="12" cy="12" r="2.5"/></svg>
+          <span>Intelligence studio</span>
+          <span class="live-dot" aria-label="Active"></span>
+        </button>
+        <button class="nav-item" data-view="players" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c.2-4 2.1-6 5.5-6s5.3 2 5.5 6M16 4.5a3 3 0 0 1 0 5.8M16 14c3 0 4.5 2 4.5 6"/></svg>
+          <span>Players</span>
+        </button>
+        <button class="nav-item" data-view="coaching" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13H4Z"/><path d="M8 9h8M8 13h5M2 19h20"/></svg>
+          <span>Coaching</span>
+          <span class="nav-count" id="assignmentCount">0</span>
+        </button>
+        <button class="nav-item" data-view="reports" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM14 3v4h4M9 12h6M9 16h6"/></svg>
+          <span>Reports</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="section-heading"><span>Saved moments</span><button type="button" class="icon-button tiny" id="clearMoments" aria-label="Clear saved moments">×</button></div>
+        <div id="savedMomentsMini" class="mini-moments"></div>
+      </div>
+
+      <button class="nav-item data-models-link" data-view="models" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>
+        <span>Data &amp; models</span>
+      </button>
+
+      <div class="local-data-note">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>
+        <div><strong>Private by default</strong><span>This preview processes files locally.</span></div>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <button type="button" class="mobile-menu icon-button" id="mobileMenu" aria-label="Open navigation">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="workspace-context">
+          <button type="button" class="context-select" id="workspaceSelector" aria-label="Current workspace">
+            <span class="context-avatar" id="workspaceInitials">SA</span>
+            <span><small>WORKSPACE</small><strong id="workspaceName">Sample Analysis</strong></span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg>
+          </button>
+          <span class="top-divider"></span>
+          <button type="button" class="match-context" data-view="matches">
+            <span class="mini-crest home">R</span><strong>Rivermouth</strong>
+            <span class="score">2&nbsp;—&nbsp;1</span>
+            <strong>Northstar</strong><span class="mini-crest away">N</span>
+          </button>
+        </div>
+        <div class="topbar-status">
+          <div class="clock-block"><small>MATCH CLOCK</small><strong id="globalClock">31:04.000</strong></div>
+          <button type="button" class="quality-pill" data-view="models"><span></span> Tracking complete</button>
+          <span class="model-pill">BASELINE 0.4</span>
+          <button type="button" class="icon-button" id="searchButton" aria-label="Open command search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+          </button>
+          <button type="button" class="profile-button" id="profileButton" aria-label="Open profile menu"><span>RK</span><i></i></button>
+        </div>
+      </header>
+
+      <main id="main-content" tabindex="-1">
+        <section class="view" id="view-command" data-route="command" hidden></section>
+        <section class="view" id="view-matches" data-route="matches" hidden></section>
+        <section class="view" id="view-teams" data-route="teams" hidden></section>
+
+        <section class="view studio-view active" id="view-studio" data-route="studio">
+          <div class="context-strip">
+            <div>
+              <span class="eyebrow">ANALYSIS WINDOW · SAMPLE FIXTURE</span>
+              <strong id="selectedSequenceTitle">Central progression under pressure</strong>
+            </div>
+            <div class="context-strip-actions">
+              <span class="provenance-chip"><i>TEST</i> Synthetic tracking fixture</span>
+              <button type="button" class="secondary-button" id="shareSequence">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><path d="m8 11 8-5M8 13l8 5"/></svg>
+                Copy moment
+              </button>
+              <button type="button" class="primary-button" id="bookmarkButton">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>
+                Save moment
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-grid">
+            <aside class="panel timeline-panel" aria-label="Match event timeline">
+              <div class="panel-heading">
+                <div><span class="eyebrow">MATCH FEED</span><h2>Events</h2></div>
+                <button type="button" class="icon-button small" id="timelineFilter" aria-label="Focus event filters">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                </button>
+              </div>
+              <label class="search-field">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></svg>
+                <span class="sr-only">Search events</span>
+                <input type="search" id="eventSearch" placeholder="Search player or event">
+                <kbd>⌘K</kbd>
+              </label>
+              <div class="filter-chips" role="group" aria-label="Event filters">
+                <button type="button" class="chip active" data-filter="all">All</button>
+                <button type="button" class="chip" data-filter="reception">Receptions</button>
+                <button type="button" class="chip" data-filter="pressure">Pressure</button>
+              </div>
+              <div class="period-divider"><span>FIRST HALF</span><small>31:00 — 31:28</small></div>
+              <div class="event-list" id="eventList"></div>
+              <div class="timeline-footer">
+                <span><i class="measured-dot"></i> Measured</span>
+                <span><i class="estimated-dot"></i> Estimated</span>
+              </div>
+            </aside>
+
+            <section class="panel pitch-panel" aria-label="Tracking replay">
+              <div class="pitch-toolbar">
+                <div class="mode-switcher" role="group" aria-label="Pitch view">
+                  <button class="active" type="button" data-mode="tracking">Tracking</button>
+                  <button type="button" data-mode="visibility">Heading proxy <span class="experimental-mark">EXP</span></button>
+                  <button type="button" data-mode="options">Options</button>
+                </div>
+                <div class="overlay-actions">
+                  <button type="button" class="overlay-toggle active" data-overlay="labels" aria-pressed="true">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 6h14v12H5zM8 10h8M8 14h5"/></svg><span>Labels</span>
+                  </button>
+                  <button type="button" class="overlay-toggle active" data-overlay="trails" aria-pressed="true">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 18c4-10 8-2 12-10l4-2"/></svg><span>Trails</span>
+                  </button>
+                  <button type="button" class="overlay-toggle" data-overlay="pressure" aria-pressed="false">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span>Pressure</span>
+                  </button>
+                  <button type="button" class="icon-button small" id="fitPitch" aria-label="Fit pitch to view">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="pitch-wrap" id="pitchWrap">
+                <canvas id="pitchCanvas" tabindex="0" aria-label="Interactive top-down pitch showing synthetic player tracking. Use arrow keys to step frames and click a player to select them."></canvas>
+                <div class="pitch-corner-badge left"><span class="pulse-dot"></span> SYNTHETIC FIXTURE · 10 HZ</div>
+                <div class="pitch-corner-badge right" id="viewModeBadge">MEASURED TRACKING</div>
+                <div class="pitch-tooltip" id="pitchTooltip" hidden></div>
+                <div class="canvas-legend" id="canvasLegend">
+                  <span><i class="legend-player home"></i> Rivermouth</span>
+                  <span><i class="legend-player away"></i> Northstar</span>
+                  <span><i class="legend-line actual"></i> Actual action</span>
+                  <span><i class="legend-line alternative"></i> Supported option</span>
+                </div>
+              </div>
+
+              <div class="playback">
+                <div class="transport">
+                  <button type="button" class="icon-button" id="previousEvent" aria-label="Previous event">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5v14M18 6l-8 6 8 6z"/></svg>
+                  </button>
+                  <button type="button" class="play-button" id="playButton" aria-label="Play tracking replay">
+                    <svg class="play-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg>
+                    <svg class="pause-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM14 5h3v14h-3z"/></svg>
+                  </button>
+                  <button type="button" class="icon-button" id="nextEvent" aria-label="Next event">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 5v14M6 6l8 6-8 6z"/></svg>
+                  </button>
+                </div>
+                <div class="scrubber-block">
+                  <div class="time-readout"><strong id="playbackClock">31:04.000</strong><span id="windowEnd">/ 31:28.000</span></div>
+                  <div class="scrubber-wrap">
+                    <input type="range" id="timeScrubber" min="0" max="24" step="0.01" value="0" aria-label="Match time">
+                    <div class="event-ticks" id="eventTicks" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="speed-control" role="group" aria-label="Playback speed">
+                  <button type="button" data-speed="0.5">0.5×</button>
+                  <button type="button" class="active" data-speed="1">1×</button>
+                  <button type="button" data-speed="2">2×</button>
+                </div>
+              </div>
+            </section>
+
+            <aside class="panel inspector-panel" aria-label="Decision inspector">
+              <div class="player-header">
+                <div class="player-avatar" id="playerAvatar">8</div>
+                <div><span class="eyebrow">SELECTED PLAYER</span><h2 id="playerName">M. Costa <small>CM</small></h2><p id="playerContext">Receiving · left half-space</p></div>
+                <button type="button" class="icon-button small" id="playerActions" aria-label="Assign selected player moment">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+                </button>
+              </div>
+              <div class="inspector-tabs" role="tablist" aria-label="Inspector views">
+                <button type="button" role="tab" id="tab-options" aria-controls="inspectorContent" aria-selected="true" data-tab="options">Options</button>
+                <button type="button" role="tab" id="tab-context" aria-controls="inspectorContent" aria-selected="false" data-tab="context">Context</button>
+                <button type="button" role="tab" id="tab-perception" aria-controls="inspectorContent" aria-selected="false" data-tab="perception">Perception</button>
+                <button type="button" role="tab" id="tab-simulate" aria-controls="inspectorContent" aria-selected="false" data-tab="simulate">Simulate</button>
+              </div>
+              <div class="inspector-content" id="inspectorContent" role="tabpanel" aria-labelledby="tab-options"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-players" data-route="players" hidden></section>
+        <section class="view" id="view-coaching" data-route="coaching" hidden></section>
+        <section class="view" id="view-reports" data-route="reports" hidden></section>
+        <section class="view" id="view-models" data-route="models" hidden></section>
+      </main>
+    </section>
+  </div>
+
+  <dialog class="modal import-modal" id="importModal">
+    <form method="dialog" class="modal-shell" id="importForm">
+      <div class="modal-top">
+        <div><span class="eyebrow">LOCAL IMPORT</span><h2>Add a match</h2><p>Your file stays in this browser preview.</p></div>
+        <button type="button" class="icon-button" data-close-modal aria-label="Close import">×</button>
+      </div>
+      <div class="stepper" aria-label="Import progress">
+        <span class="active"><i>1</i>Source</span><span><i>2</i>Map fields</span><span><i>3</i>Validate</span>
+      </div>
+      <div class="import-step active" data-step="1">
+        <label class="drop-zone" id="dropZone">
+          <input type="file" id="matchFile" accept=".csv,.json,.txt">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4M4 15v5h16v-5"/></svg>
+          <strong>Drop tracking data here</strong>
+          <span>CSV or JSON · processed locally · 20 MB preview limit</span>
+          <em>Choose file</em>
+        </label>
+        <div class="permission-check"><input type="checkbox" id="rightsCheck"><label for="rightsCheck"><strong>I am authorized to analyze this data</strong><span>OmniPitch does not acquire footage or provider rights on your behalf.</span></label></div>
+      </div>
+      <div class="import-step" data-step="2">
+        <div class="mapping-grid" id="mappingGrid"></div>
+      </div>
+      <div class="import-step" data-step="3">
+        <div class="validation-summary" id="validationSummary"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="text-button" id="importBack" hidden>Back</button>
+        <span></span>
+        <button type="button" class="secondary-button" data-close-modal>Cancel</button>
+        <button type="button" class="primary-button" id="importNext" disabled>Continue</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="assignmentModal">
+    <form method="dialog" class="modal-shell compact" id="assignmentForm">
+      <div class="modal-top">
+        <div><span class="eyebrow">COACHING WORKFLOW</span><h2>Assign this moment</h2><p>Players choose before alternatives are revealed.</p></div>
+        <button type="button" class="icon-button" data-close-modal aria-label="Close assignment">×</button>
+      </div>
+      <label class="form-field"><span>Player</span><select id="assignmentPlayer"></select></label>
+      <label class="form-field"><span>Prompt</span><textarea id="assignmentPrompt" rows="4">Before receiving, which option preserves progression while limiting transition risk?</textarea></label>
+      <label class="form-field"><span>Due date</span><input type="date" id="assignmentDue"></label>
+      <div class="modal-actions"><span></span><button type="button" class="secondary-button" data-close-modal>Cancel</button><button type="submit" class="primary-button">Create assignment</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="command-dialog" id="commandDialog">
+    <div class="command-shell">
+      <label class="command-input"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></svg><input type="search" id="commandInput" placeholder="Go to a page or find an event…"><kbd>ESC</kbd></label>
+      <div class="command-results" id="commandResults"></div>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

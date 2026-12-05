@@ -1,0 +1,109 @@
+name: omnipitch
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: omnipitch
+      POSTGRES_USER: omnipitch
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-omnipitch-local-only}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U omnipitch -d omnipitch"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  minio:
+    image: quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-omnipitch-local}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-replace-local-secret}
+    volumes:
+      - minio-data:/data
+    ports:
+      - "127.0.0.1:9001:9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: infra/deploy/Dockerfile.python
+    command: ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2"]
+    environment:
+      OMNIPITCH_ENV: development
+      OMNIPITCH_DATABASE_URL: postgresql+psycopg://omnipitch:${POSTGRES_PASSWORD:-omnipitch-local-only}@postgres:5432/omnipitch
+      OMNIPITCH_REDIS_URL: redis://redis:6379/0
+      OMNIPITCH_CORS_ORIGINS: http://localhost:8080
+      OMNIPITCH_AUTO_CREATE_SCHEMA: "false"
+      OMNIPITCH_SEED_SYNTHETIC_FIXTURE: "true"
+      OMNIPITCH_UPLOAD_STAGING_DIR: /data/staging
+      OMNIPITCH_ARTIFACT_DIR: /data/artifacts
+    volumes:
+      - staging-data:/data/staging
+      - artifact-data:/data/artifacts
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: infra/deploy/Dockerfile.python
+    command: ["python", "-m", "omnipitch_worker.main"]
+    environment:
+      OMNIPITCH_ENV: development
+      OMNIPITCH_DATABASE_URL: postgresql+psycopg://omnipitch:${POSTGRES_PASSWORD:-omnipitch-local-only}@postgres:5432/omnipitch
+      OMNIPITCH_REDIS_URL: redis://redis:6379/0
+      OMNIPITCH_UPLOAD_STAGING_DIR: /data/staging
+      OMNIPITCH_ARTIFACT_DIR: /data/artifacts
+    volumes:
+      - staging-data:/data/staging
+      - artifact-data:/data/artifacts
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  redis-data:
+  minio-data:
+  staging-data:
+  artifact-data:

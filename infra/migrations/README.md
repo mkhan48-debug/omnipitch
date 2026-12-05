@@ -1,0 +1,1 @@
+Database migrations are generated from `app.models`, reviewed, then exercised in both directions. Run `make migrate` to upgrade and `alembic downgrade -1` only after confirming the rollback policy in `docs/operations.md`.
