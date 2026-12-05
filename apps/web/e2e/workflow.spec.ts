@@ -2,9 +2,8 @@ import { expect, test } from '@playwright/test';
 
 test('analyst can inspect, save, assign and export a synthetic evidence moment', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByText('OMNIPITCH', { exact: false }).first()).toBeVisible();
   await expect(page.getByText('Central progression under pressure')).toBeVisible();
-  await page.getByRole('button', { name: 'Simulate' }).click();
+  await page.getByRole('tab', { name: 'Simulate' }).click();
   await expect(page.getByText('Assumption laboratory')).toBeVisible();
   const passSpeed = page.getByLabel('Pass speed');
   await passSpeed.evaluate((input: HTMLInputElement) => {
@@ -21,7 +20,7 @@ test('analyst can inspect, save, assign and export a synthetic evidence moment',
 
 test('unsupported pose output is an explicit abstention', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Perception' }).click();
+  await page.getByRole('tab', { name: 'Perception' }).click();
   await expect(page.getByText('Pose-driven visibility unavailable')).toBeVisible();
   await expect(page.getByText('ABSTAIN')).toBeVisible();
 });

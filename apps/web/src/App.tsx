@@ -60,7 +60,7 @@ export default function App(){
   return <div className="app">
     <aside className="sidebar" aria-label="Primary navigation">
       <button className="brand" onClick={()=>dispatch({type:'route',route:'command'})}><span className="brandMark">•</span><span><strong>OMNI<i>PITCH</i></strong><small>DECISION INTELLIGENCE</small></span></button>
-      <nav>{nav.map(item=><button key={item.route} className={state.route===item.route?'active':''} aria-current={state.route===item.route?'page':undefined} onClick={()=>dispatch({type:'route',route:item.route})}><NavIcon route={item.route}/><span>{item.label}</span>{item.route==='coaching'&&assignments.length>0?<em>{assignments.length}</em>:null}</button>)}</nav>
+      <nav>{nav.map(item=><button key={item.route} aria-label={item.label} className={state.route===item.route?'active':''} aria-current={state.route===item.route?'page':undefined} onClick={()=>dispatch({type:'route',route:item.route})}><NavIcon route={item.route}/><span>{item.label}</span>{item.route==='coaching'&&assignments.length>0?<em>{assignments.length}</em>:null}</button>)}</nav>
       <div className="privacy"><span>♧</span><div><strong>Private by default</strong><small>Workspace authorization enforced by the API.</small></div></div>
     </aside>
     <section className="workspace">
